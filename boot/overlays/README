@@ -1114,6 +1114,38 @@ Load:   dtoverlay=cutiepi-panel
 Params: <None>
 
 
+Name:   dacberry-one
+Info:   Configures the OSA Electronics DACBerry ONE audio card (PCM5142 DAC
+        with optical/coaxial S/PDIF output and input through a WM8804)
+Load:   dtoverlay=dacberry-one,<param>
+Params: 24db_digital_gain       Allow gain to be applied via the PCM5142
+                                Digital volume control. (The default
+                                behaviour is that the Digital volume control
+                                is limited to a maximum of 0dB, ie. it can
+                                attenuate but not provide gain. With this
+                                parameter it allows up to 24dB of gain, and it
+                                is the responsibility of the user to choose a
+                                value that does not result in clipping.)
+
+
+Name:   dacberry-oneplus
+Info:   Configures the OSA Electronics DACBerry ONE+ audio card (PCM5142 DAC
+        with onboard clocks, optical/coaxial S/PDIF output and input through
+        a WM8804)
+Load:   dtoverlay=dacberry-oneplus,<param>=<val>
+Params: 24db_digital_gain       Allow gain to be applied via the PCM5142
+                                Digital volume control. (The default
+                                behaviour is that the Digital volume control
+                                is limited to a maximum of 0dB, ie. it can
+                                attenuate but not provide gain. With this
+                                parameter it allows up to 24dB of gain, and it
+                                is the responsibility of the user to choose a
+                                value that does not result in clipping.)
+        leds_off                If set, the play LED stays off at all times.
+        wm8804_addr             I2C address of the WM8804, selected with SJ2
+                                (0x3b or 0x3a, default 0x3b).
+
+
 Name:   dacberry400
 Info:   Configures the dacberry400 add on soundcard
 Load:   dtoverlay=dacberry400
@@ -1316,6 +1348,16 @@ Params: addr                    I2C address for primary PCA9535 GPIO expander
 
         exp_addr                I2C address for secondary PCA9535 GPIO
                                 expander on i2c_arm (default 0x27)
+
+        base_irq_pin            GPIO number for the primary expander's
+                                active-low interrupt. Defaults to the pin
+                                selected by the board configuration. Applies
+                                only to boards that configure a primary IRQ.
+
+        exp_irq_pin             GPIO number for the expansion expander's
+                                active-low interrupt. Defaults to GPIO10 for
+                                8-input/8-output and GPIO4 for 4-input/4-output
+                                configurations, including combined boards.
 
         ipc3100                 Enable configuration for IPC3100 board
                                 (CM5, i2c_csi_dsi0, PCA int GPIO6)
@@ -6207,6 +6249,21 @@ Name:   vc4-kms-dsi-ili79600-10-1inch
 Info:   Enable the Raspberry Pi 10" ILI79600 based touchscreen panel.
         Requires vc4-kms-v3d to be loaded.
 Load:   dtoverlay=vc4-kms-dsi-ili79600-10-1inch,<param>
+Params: sizex                   Touchscreen size x (default 1200)
+        sizey                   Touchscreen size y (default 1920)
+        invx                    Touchscreen inverted x axis
+        invy                    Touchscreen inverted y axis
+        swapxy                  Touchscreen swapped x y axis
+        disable_touch           Disables the touch screen overlay driver
+        rotation                Display rotation {0,90,180,270} (default 0)
+        dsi0                    Use DSI0 and i2c_csi_dsi0 (rather than
+                                the default DSI1 and i2c_csi_dsi).
+
+
+Name:   vc4-kms-dsi-ili79600-13inch
+Info:   Enable the Raspberry Pi 13" ILI79600 based touchscreen panel.
+        Requires vc4-kms-v3d to be loaded.
+Load:   dtoverlay=vc4-kms-dsi-ili79600-13inch,<param>
 Params: sizex                   Touchscreen size x (default 1200)
         sizey                   Touchscreen size y (default 1920)
         invx                    Touchscreen inverted x axis
